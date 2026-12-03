@@ -36,4 +36,4 @@ Open an issue or a pull request on this repository. Two things always apply: con
 
 ## Where this is published
 
-Merges to `main` also publish the site to GitHub Pages at [https://understanding-en301549.github.io/](https://understanding-en301549.github.io/). The built output is copied to [understanding-en301549.github.io](https://github.com/understanding-en301549/understanding-en301549.github.io), a publish-only repository that is not edited by hand. Pull requests are not published.
+Merges to `main` publish the site to [https://understanding-en301549.eu/](https://understanding-en301549.eu/), hosted in the EU on Bunny (storage in Falkenstein, Germany). See `.github/workflows/publish-bunny.yml`. Pull requests are not published.
