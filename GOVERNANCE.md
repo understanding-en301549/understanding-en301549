@@ -12,6 +12,18 @@ This project is run by a group of editors. There is no legal entity behind it. T
 - Susanna Laurin
 - Wilco Fiers
 
+## Moderators
+
+Hidde de Vries and Susanna Laurin are the project's moderators. They are also editors.
+
+Moderators:
+
+- Keep track of public communication about the project, such as issues, pull requests and discussions.
+- Are the contacts for [Code of Conduct](CODE_OF_CONDUCT.md) reports. They handle reports in confidence and decide on enforcement, as described in the Code of Conduct.
+- Can block someone from the project's spaces when the Code of Conduct calls for it.
+
+Contributors take part under their real name, so that moderators know who they are dealing with and can act when needed.
+
 ## Decisions
 
 | Rule              | Detail                                                                                                               |

@@ -45,7 +45,7 @@ Tensions can occur between community members even when they are trying their bes
 
 When an incident does occur, it is important to report it promptly. To report a possible violation, contact the Code of Conduct contacts.
 
-**Code of Conduct contacts:** TBD
+**Code of Conduct contacts:** Hidde de Vries and Susanna Laurin, the project's [moderators](GOVERNANCE.md#moderators). A contact email address will be published here once it is set up.
 
 **Reports that concern an editor:** TBD. A separate reporting route for incidents involving an editor will be published when contacts are named. Do not use a named editor as the only path for a report about that editor.
 
@@ -72,7 +72,7 @@ If an investigation by the Community Moderators finds that this Code of Conduct 
    2. Consequence: Access to all community spaces, tools, and communication channels is removed. In general, permanent bans should be rarely used, should have strong reasoning behind them, and should only be resorted to if working through other remedies has failed to change the behavior.
    3. Repair: There is no possible repair in cases of this severity.
 
-This enforcement ladder is intended as a guideline. It does not limit the ability of Community Managers to use their discretion and judgment, in keeping with the best interests of our community.
+This enforcement ladder is intended as a guideline. It does not limit the ability of Community Moderators to use their discretion and judgment, in keeping with the best interests of our community.
 
 ## Scope
 
