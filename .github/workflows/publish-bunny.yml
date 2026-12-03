@@ -1,8 +1,8 @@
 name: Publish to Bunny
 
 # Publishes the site to https://understanding-en301549.eu (Bunny CDN, EU
-# storage in Falkenstein). Mirrors publish-pages.yml: publishing only ever
-# happens from `main`, never from pull requests.
+# storage in Falkenstein). Publishing only ever happens from `main`, never
+# from pull requests.
 #
 # Uploads the built site to a Bunny Storage zone over its HTTP API with
 # scripts/deploy-bunny.mjs (which also removes files that no longer exist),
