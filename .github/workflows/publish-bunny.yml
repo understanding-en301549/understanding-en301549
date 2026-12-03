@@ -4,12 +4,13 @@ name: Publish to Bunny
 # storage in Falkenstein). Mirrors publish-pages.yml: publishing only ever
 # happens from `main`, never from pull requests.
 #
-# Uploads the built site to a Bunny Storage zone over FTPS with rclone
-# (`sync` also removes files that no longer exist), then purges the CDN cache.
+# Uploads the built site to a Bunny Storage zone over its HTTP API with
+# scripts/deploy-bunny.mjs (which also removes files that no longer exist),
+# then purges the CDN cache.
 #
 # Repository secrets:
-#   BUNNY_STORAGE_ZONE      storage zone name (also the FTP user name)
-#   BUNNY_STORAGE_PASSWORD  storage zone password (FTP & API access)
+#   BUNNY_STORAGE_ZONE      storage zone name
+#   BUNNY_STORAGE_PASSWORD  storage zone password
 #   BUNNY_STORAGE_HOST      storage region host, e.g. storage.bunnycdn.com
 #   BUNNY_API_KEY           scoped API key with only Purge on the pull zone
 #   BUNNY_PULL_ZONE_ID      numeric id of the pull zone in front of the storage
@@ -31,6 +32,7 @@ jobs:
     # Forks do not have the secrets and must not publish.
     if: github.repository == 'understanding-en301549/understanding-en301549'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Check out repository
@@ -48,24 +50,12 @@ jobs:
       - name: Build site
         run: npm run build
 
-      - name: Install rclone
-        run: sudo apt-get update && sudo apt-get install -y rclone
-
       - name: Upload the built site to Bunny Storage
         env:
-          RCLONE_FTP_HOST: ${{ secrets.BUNNY_STORAGE_HOST }}
-          RCLONE_FTP_USER: ${{ secrets.BUNNY_STORAGE_ZONE }}
+          BUNNY_STORAGE_ZONE: ${{ secrets.BUNNY_STORAGE_ZONE }}
           BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
-          RCLONE_FTP_EXPLICIT_TLS: "true"
-        run: |
-          if [ -z "$RCLONE_FTP_HOST" ] || [ -z "$RCLONE_FTP_USER" ] || [ -z "$BUNNY_STORAGE_PASSWORD" ]; then
-            echo "Bunny storage secrets are not set." >&2
-            exit 1
-          fi
-          export RCLONE_FTP_PASS="$(rclone obscure "$BUNNY_STORAGE_PASSWORD")"
-          # FTP has no checksums, so re-upload everything (the site is small);
-          # sync still deletes files that are gone from _site.
-          rclone sync _site :ftp:/ --ignore-times --stats-one-line -v
+          BUNNY_STORAGE_HOST: ${{ secrets.BUNNY_STORAGE_HOST }}
+        run: node scripts/deploy-bunny.mjs
 
       - name: Purge the CDN cache
         env:
