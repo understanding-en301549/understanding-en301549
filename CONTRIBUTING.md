@@ -6,7 +6,7 @@ Anyone may open issues and pull requests. Editors review contributions and merge
 
 A pull request may only be merged once the contributor has agreed to the project licences:
 
-- Code is licensed under MIT.
+- Code is licenced under MIT.
 - Project content is licensed under CC BY 4.0.
 
 Quoted EN 301 549 clause text is a separate field and is not covered by those licences.
